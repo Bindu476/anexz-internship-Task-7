@@ -1,0 +1,49 @@
+1.Show customers who have placed orders along with their OrderID.
+solution:
+SELECT c.CustomerID,
+       c.CustomerName,
+       o.OrderID
+FROM Customers c
+INNER JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+2.Show all customers and their OrderID, including customers who have not placed any
+orders
+solution:
+SELECT c.CustomerID,
+       c.CustomerName,
+       o.OrderID
+FROM Customers c
+LEFT JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+3.Insert (103, 4) into the Orders table and find orders that do not have a matching
+customer.
+solution:
+Insert Record
+INSERT INTO Orders (OrderID, CustomerID)
+VALUES (103, 4);
+Find unmatched orders
+SELECT o.OrderID,
+       o.CustomerID
+FROM Orders o
+LEFT JOIN Customers c
+ON o.CustomerID = c.CustomerID
+WHERE c.CustomerID IS NULL;
+4.Show all customers and all orders, including unmatched records from both tables
+SELECT c.CustomerID,
+       c.CustomerName,
+       o.OrderID
+FROM Customers c
+FULL OUTER JOIN Orders o
+ON c.CustomerID = o.CustomerID;
+5. Insert (104, 1) into Orders and display total number of orders placed by each customer, including customers with 0 orders
+Insert RecordINSERT INTO Orders (OrderID, CustomerID)
+VALUES (104, 1);
+Count Orders
+SELECT c.CustomerID,
+       c.CustomerName,
+       COUNT(o.OrderID) AS TotalOrders
+FROM Customers c
+LEFT JOIN Orders o
+ON c.CustomerID = o.CustomerID
+GROUP BY c.CustomerID, c.CustomerName
+ORDER BY c.CustomerID;
